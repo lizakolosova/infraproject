@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<meta charset="UTF-8">
+<head>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.0/css/bootstrap.min.css}" />
+    <script th:src="@{/webjars/jquery/3.6.0/jquery.min.js}"></script>
+    <link rel="icon" th:href="@{/icons/cute-kitty-icon.jpg}" type="image/jpg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+    <link rel="stylesheet" href="css/fragments.css">
+    <title>All Kitties</title>
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        .card-img-top {
+            border-radius: 10px;
+        }
+        .card-title {
+            font-weight: 600;
+        }
+        .btn{
+            background-color: #6f42c1;
+            color: white;
+        }
+        .btn:hover {
+            background-color: #5a379b;
+        }
+    </style>
+</head>
+<body>
+<div>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Purrfect Home
+                <img src="icons/kitty.png" class="icon-class" alt="App Icon" style="max-height: 30px; max-width: 30px"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="cats.html">Cats</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="add.html">Add Cat</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</div>
+
+<div class="container py-5">
+    <h1 class="text-center mb-5">🐾 Waiting Kitties 🐾</h1>
+    <div id="cats-container" class="row g-4"></div>
+</div>
+
+<div>
+    <footer class="text-center fixed footer-expand-lg">
+        <div class="container d-flex justify-content-center align-items-center" style="height: 60px;">
+            <p class="mb-0">&copy; 2024 Purrfect Home. All rights reserved.</p>
+        </div>
+    </footer>
+</div>
+<script th:src="@{/webjars/bootstrap/5.3.0/js/bootstrap.bundle.min.js}"></script>
+</body>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        fetch('http://localhost/api/cats')
+            .then(response => response.json())
+            .then(cats => {
+                const catsContainer = document.getElementById('cats-container');
+                cats.forEach(cat => {
+                    const card = document.createElement('div');
+                    card.className = 'col-lg-4 col-md-6 col-sm-12';
+                    card.innerHTML = `
+                        <div class="card h-100">
+                            <img src="images/${cat.image}" class="card-img-top img-fluid" alt="${cat.name}">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">${cat.name}</h5>
+                            </div>
+                            <div class="card-footer bg-white text-center">
+                                <a class="btn" href="cat-details.html?id=${cat.id}">Details 💜</a>
+                                <button class="btn btn-danger delete-btn" data-id="${cat.id}">Delete 🗑️</button>
+                            </div>
+                        </div>
+                    `;
+                    catsContainer.appendChild(card);
+                });
+                document.querySelectorAll('.delete-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        if (confirm('Are you sure you want to delete this cat?')) {
+                            const catId = this.getAttribute('data-id');
+                            fetch(`http://localhost/api/cats/${catId}`, {
+                                method: 'DELETE'
+                            })
+                                .then(response => {
+                                    if (response.ok) {
+                                        this.closest('.col-lg-4').remove();
+                                    } else {
+                                        alert('Failed to delete cat.');
+                                    }
+                                })
+                                .catch(error => {
+                                    alert('Error deleting cat: ' + error);
+                                });
+                        }
+                    });
+                });
+            })
+            .catch(error => {
+                console.error('Error fetching cats:', error);
+            });
+    });
+</script>
+
+<script th:src="@{/webjars/bootstrap/5.3.0/js/bootstrap.bundle.min.js}"></script>
+</html>
+

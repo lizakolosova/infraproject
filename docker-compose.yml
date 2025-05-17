@@ -1,0 +1,79 @@
+version: '3.8'
+secrets:
+  db_user:
+    file: ./secrets/db_user.txt
+  db_password:
+    file: ./secrets/db_password.txt
+services:
+  lkapp:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: lkapp
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://lkdb:5432/postgres
+    networks:
+      - lknet
+    depends_on:
+      - lkdb
+    secrets:
+      - db_user
+      - db_password
+
+  lkdb:
+    image: postgres:16
+    container_name: lkdb
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER_FILE: /run/secrets/db_user
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    volumes:
+      - lkdb_data:/var/lib/postgresql/data
+    networks:
+      - lknet
+
+  lkfrontend:
+    image: nginx:alpine
+    container_name: lkfrontend
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    networks:
+      - lknet
+
+  lkproxy:
+    image: bh42/nginx-reverseproxy-letsencrypt:latest
+    container_name: lkproxy
+    environment:
+      - EMAIL=liza.kolosova@student.kdg.be
+      - SERVICE_HOST_1=liza-kolosova.duckdns.org
+      - KEYLENGTH=ec-384
+      - DHPARAM=4096
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/conf:/conf
+      - ./nginx/certs:/certs
+    networks:
+      - lknet
+    depends_on:
+      - lkfrontend
+      - lkapp
+
+  duckdns:
+    image: linuxserver/duckdns
+    container_name: duckdns
+    environment:
+      - SUBDOMAINS=liza-kolosova
+      - TOKEN=73e3dcca-852d-4845-a929-bda2bd0c3338
+      - LOG_FILE=false
+    restart: unless-stopped
+    networks:
+      - lknet
+
+volumes:
+  lkdb_data:
+
+networks:
+  lknet:
+    driver: bridge
