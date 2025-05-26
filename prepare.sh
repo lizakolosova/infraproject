@@ -10,8 +10,6 @@ sudo dnf -y install docker-ce docker-ce-cli containerd.io docker-buildx-plugin d
 
 sudo systemctl start docker
 sudo systemctl enable docker
-sudo usermod -aG docker $USER
-newgrp docker
 
 SECRETS_DIR="$SCRIPT_DIR/secrets"
 mkdir -p "$SECRETS_DIR"
@@ -31,5 +29,18 @@ DUCKDNS_SUBDOMAIN=$DUCKDNS_SUBDOMAIN
 EOF
 
 echo "Preparation complete!"
-echo "You can now run: cd \"$SCRIPT_DIR\" && docker compose up -d"
+
+if [ -f "$SCRIPT_DIR/obtain-certificate.sh" ]; then
+    echo "Obtaining SSL certificates..."
+    bash "$SCRIPT_DIR/obtain-certificate.sh"
+fi
+
+echo "Building Docker images..."
+sudo docker compose build
+
+echo "Starting Docker containers..."
+sudo docker compose up -d
+
+echo "All done! Your application should now be running."
+
 
