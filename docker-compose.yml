@@ -64,8 +64,8 @@ services:
     image: linuxserver/duckdns
     container_name: duckdns
     environment:
-      - SUBDOMAINS=liza-kolosova
-      - TOKEN=73e3dcca-852d-4845-a929-bda2bd0c3338
+      - SUBDOMAINS=${DUCKDNS_SUBDOMAINS}
+      - TOKEN=${DUCKDNS_TOKEN}
       - LOG_FILE=false
     restart: unless-stopped
     networks:

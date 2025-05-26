@@ -2,6 +2,11 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/backend.iml" filepath="$PROJECT_DIR$/.idea/modules/backend.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/backend.test.iml" filepath="$PROJECT_DIR$/.idea/modules/backend.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/catsProject.iml" filepath="$PROJECT_DIR$/.idea/modules/catsProject.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/backend/catsProject.backend.iml" filepath="$PROJECT_DIR$/.idea/modules/backend/catsProject.backend.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/backend/catsProject.backend.test.iml" filepath="$PROJECT_DIR$/.idea/modules/backend/catsProject.backend.test.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/liza-kolosova.iml" filepath="$PROJECT_DIR$/.idea/liza-kolosova.iml" />
     </modules>
   </component>
