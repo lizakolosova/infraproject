@@ -1,0 +1,17 @@
+2025-05-24 17:02:53,030:DEBUG:certbot._internal.main:certbot version: 4.0.0
+2025-05-24 17:02:53,030:DEBUG:certbot._internal.main:Location of certbot entry point: /usr/local/bin/certbot
+2025-05-24 17:02:53,030:DEBUG:certbot._internal.main:Arguments: ['--non-interactive', '--agree-tos']
+2025-05-24 17:02:53,030:DEBUG:certbot._internal.main:Discovered plugins: PluginsRegistry(PluginEntryPoint#dns-duckdns,PluginEntryPoint#manual,PluginEntryPoint#null,PluginEntryPoint#standalone,PluginEntryPoint#webroot)
+2025-05-24 17:02:53,043:DEBUG:certbot._internal.log:Root logging level set at 30
+2025-05-24 17:02:53,044:DEBUG:certbot._internal.display.obj:Notifying user: Processing /etc/letsencrypt/renewal/infra-liza.duckdns.org.conf
+2025-05-24 17:02:53,046:DEBUG:certbot._internal.plugins.selection:Requested authenticator None and installer None
+2025-05-24 17:02:53,056:INFO:certbot.ocsp:Cannot extract OCSP URI from /etc/letsencrypt/archive/infra-liza.duckdns.org/cert1.pem
+2025-05-24 17:02:53,058:DEBUG:certbot._internal.display.obj:Notifying user: Certificate not yet due for renewal
+2025-05-24 17:02:53,058:DEBUG:certbot._internal.plugins.selection:Requested authenticator dns-duckdns and installer None
+2025-05-24 17:02:53,058:DEBUG:certbot._internal.display.obj:Notifying user: 
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+2025-05-24 17:02:53,058:DEBUG:certbot._internal.display.obj:Notifying user: The following certificates are not due for renewal yet:
+2025-05-24 17:02:53,058:DEBUG:certbot._internal.display.obj:Notifying user:   /etc/letsencrypt/live/infra-liza.duckdns.org/fullchain.pem expires on 2025-08-22 (skipped)
+2025-05-24 17:02:53,058:DEBUG:certbot._internal.display.obj:Notifying user: No renewals were attempted.
+2025-05-24 17:02:53,059:DEBUG:certbot._internal.display.obj:Notifying user: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+2025-05-24 17:02:53,059:DEBUG:certbot._internal.renewal:no renewal failures
