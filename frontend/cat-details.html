@@ -61,7 +61,7 @@
             return;
         }
 
-        fetch(`http://localhost/api/cats/${catId}`)
+        fetch(`https://api-liza-kolosova.duckdns.org/api/cats/${catId}`)
             .then(response => {
                 if (!response.ok) throw new Error('Cat not found');
                 return response.json();

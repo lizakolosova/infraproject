@@ -74,7 +74,7 @@
 </body>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        fetch('http://localhost/api/cats')
+        fetch('/api/cats')
             .then(response => response.json())
             .then(cats => {
                 const catsContainer = document.getElementById('cats-container');
@@ -99,7 +99,7 @@
                     button.addEventListener('click', function() {
                         if (confirm('Are you sure you want to delete this cat?')) {
                             const catId = this.getAttribute('data-id');
-                            fetch(`http://localhost/api/cats/${catId}`, {
+                            fetch(`/api/cats/${catId}`, {
                                 method: 'DELETE'
                             })
                                 .then(response => {

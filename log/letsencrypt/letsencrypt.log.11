@@ -1,0 +1,133 @@
+2025-05-24 14:56:27,598:DEBUG:certbot._internal.main:certbot version: 4.0.0
+2025-05-24 14:56:27,599:DEBUG:certbot._internal.main:Location of certbot entry point: /usr/local/bin/certbot
+2025-05-24 14:56:27,599:DEBUG:certbot._internal.main:Arguments: ['--non-interactive', '--agree-tos', '--email', 'liza.kolosova@student.kdg.be', '--preferred-challenges', 'dns', '--authenticator', 'dns-duckdns', '--dns-duckdns-token', '73e3dcca-852d-4845-a929-bda2bd0c3338', '--dns-duckdns-propagation-seconds', '60', '-d', 'liza-kolosova.duckdns.org', '-d', 'api-liza-kolosova.duckdns.org']
+2025-05-24 14:56:27,600:DEBUG:certbot._internal.main:Discovered plugins: PluginsRegistry(PluginEntryPoint#dns-duckdns,PluginEntryPoint#manual,PluginEntryPoint#null,PluginEntryPoint#standalone,PluginEntryPoint#webroot)
+2025-05-24 14:56:27,612:DEBUG:certbot._internal.log:Root logging level set at 30
+2025-05-24 14:56:27,613:DEBUG:certbot._internal.plugins.selection:Requested authenticator dns-duckdns and installer None
+2025-05-24 14:56:27,613:DEBUG:certbot._internal.plugins.selection:Single candidate plugin: * dns-duckdns
+Description: Obtain certificates using a DNS TXT record for DuckDNS domains
+Interfaces: Authenticator, Plugin
+Entry point: EntryPoint(name='dns-duckdns', value='certbot_dns_duckdns.cert.client:Authenticator', group='certbot.plugins')
+Initialized: <certbot_dns_duckdns.cert.client.Authenticator object at 0x7f2c2a9e5be0>
+Prep: True
+2025-05-24 14:56:27,614:DEBUG:certbot._internal.plugins.selection:Selected authenticator <certbot_dns_duckdns.cert.client.Authenticator object at 0x7f2c2a9e5be0> and installer None
+2025-05-24 14:56:27,614:INFO:certbot._internal.plugins.selection:Plugins selected: Authenticator dns-duckdns, Installer None
+2025-05-24 14:56:27,660:DEBUG:certbot._internal.main:Picked account: <Account(RegistrationResource(body=Registration(key=None, contact=(), agreement=None, status=None, terms_of_service_agreed=None, only_return_existing=None, external_account_binding=None), uri='https://acme-v02.api.letsencrypt.org/acme/acct/2419111837', new_authzr_uri=None, terms_of_service=None), 6584feee3fe97e8a3728b6b7ec4dee22, Meta(creation_dt=datetime.datetime(2025, 5, 24, 14, 49, 12, tzinfo=datetime.timezone.utc), creation_host='1c704d69dce9', register_to_eff=None))>
+2025-05-24 14:56:27,661:DEBUG:acme.client:Sending GET request to https://acme-v02.api.letsencrypt.org/directory.
+2025-05-24 14:56:28,057:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sat, 24 May 2025 14:56:28 GMT
+Content-Type: application/json
+Content-Length: 1012
+Connection: keep-alive
+Cache-Control: public, max-age=0, no-cache
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "gDVGtIypA9g": "https://community.letsencrypt.org/t/adding-random-entries-to-the-directory/33417",
+  "keyChange": "https://acme-v02.api.letsencrypt.org/acme/key-change",
+  "meta": {
+    "caaIdentities": [
+      "letsencrypt.org"
+    ],
+    "profiles": {
+      "classic": "https://letsencrypt.org/docs/profiles#classic",
+      "shortlived": "https://letsencrypt.org/docs/profiles#shortlived (not yet generally available)",
+      "tlsserver": "https://letsencrypt.org/docs/profiles#tlsserver"
+    },
+    "termsOfService": "https://letsencrypt.org/documents/LE-SA-v1.5-February-24-2025.pdf",
+    "website": "https://letsencrypt.org"
+  },
+  "newAccount": "https://acme-v02.api.letsencrypt.org/acme/new-acct",
+  "newNonce": "https://acme-v02.api.letsencrypt.org/acme/new-nonce",
+  "newOrder": "https://acme-v02.api.letsencrypt.org/acme/new-order",
+  "renewalInfo": "https://acme-v02.api.letsencrypt.org/draft-ietf-acme-ari-03/renewalInfo",
+  "revokeCert": "https://acme-v02.api.letsencrypt.org/acme/revoke-cert"
+}
+2025-05-24 14:56:28,058:DEBUG:certbot._internal.display.obj:Notifying user: Requesting a certificate for liza-kolosova.duckdns.org and api-liza-kolosova.duckdns.org
+2025-05-24 14:56:28,060:DEBUG:acme.client:Requesting fresh nonce
+2025-05-24 14:56:28,060:DEBUG:acme.client:Sending HEAD request to https://acme-v02.api.letsencrypt.org/acme/new-nonce.
+2025-05-24 14:56:28,188:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sat, 24 May 2025 14:56:28 GMT
+Connection: keep-alive
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Replay-Nonce: YGn49jjbytCUK3OIRf5aqdrPcIXQhOOSUP4Ctk9Pq2lAS7g2t7I
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+
+2025-05-24 14:56:28,188:DEBUG:acme.client:Storing nonce: YGn49jjbytCUK3OIRf5aqdrPcIXQhOOSUP4Ctk9Pq2lAS7g2t7I
+2025-05-24 14:56:28,189:DEBUG:acme.client:JWS payload:
+b'{\n  "identifiers": [\n    {\n      "type": "dns",\n      "value": "liza-kolosova.duckdns.org"\n    },\n    {\n      "type": "dns",\n      "value": "api-liza-kolosova.duckdns.org"\n    }\n  ]\n}'
+2025-05-24 14:56:28,191:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/new-order:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMjQxOTExMTgzNyIsICJub25jZSI6ICJZR240OWpqYnl0Q1VLM09JUmY1YXFkclBjSVhRaE9PU1VQNEN0azlQcTJsQVM3ZzJ0N0kiLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL25ldy1vcmRlciJ9",
+  "signature": "Qiflt1mm3C264pqEPGWbpUhQiLWGcMu5lLg1zYgUOXL3otmDjSwm9saVYZdAB_iIcpp2ythHs47r-nb4VAIYa1JCHapwwPqeBXX3xEBIlhYg2XtHjhxoTLbO1GXrAKX85Lu_0AId1360VQvFspdxZB16du-NCuH8DO9bQmWa_0z0YyLzNN2kzX6jX_L1pvFH0nBM-0puvDVGCG8--MYP6wHbr_LTg6t4xV0X_4kUP_1BMoicnHMl9YeibKlhg2Yn81J2IXWRY-qnfvxvpynCDdAGh74kbkC1DgYpKzw9YEZOqOyrfRj1D8sWzU1NljGQL9OApMbwHFF_hsWNZxLELg",
+  "payload": "ewogICJpZGVudGlmaWVycyI6IFsKICAgIHsKICAgICAgInR5cGUiOiAiZG5zIiwKICAgICAgInZhbHVlIjogImxpemEta29sb3NvdmEuZHVja2Rucy5vcmciCiAgICB9LAogICAgewogICAgICAidHlwZSI6ICJkbnMiLAogICAgICAidmFsdWUiOiAiYXBpLWxpemEta29sb3NvdmEuZHVja2Rucy5vcmciCiAgICB9CiAgXQp9"
+}
+2025-05-24 14:56:28,344:DEBUG:acme.client:Received response:
+HTTP 429
+Server: nginx
+Date: Sat, 24 May 2025 14:56:28 GMT
+Content-Type: application/problem+json
+Content-Length: 306
+Connection: keep-alive
+Boulder-Requester: 2419111837
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index", <https://letsencrypt.org/docs/rate-limits>;rel="help"
+Replay-Nonce: hsy8zaa58vD8NasXNETDRhBJLsGVvEkqDEW39vGH5hJ_pjoMKh0
+Retry-After: 119470
+
+{
+  "type": "urn:ietf:params:acme:error:rateLimited",
+  "detail": "too many certificates (5) already issued for this exact set of domains in the last 168h0m0s, retry after 2025-05-26 00:07:38 UTC: see https://letsencrypt.org/docs/rate-limits/#new-certificates-per-exact-set-of-hostnames",
+  "status": 429
+}
+2025-05-24 14:56:28,344:DEBUG:certbot._internal.log:Exiting abnormally:
+Traceback (most recent call last):
+  File "/usr/local/bin/certbot", line 33, in <module>
+    sys.exit(load_entry_point('certbot', 'console_scripts', 'certbot')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/main.py", line 19, in main
+    return internal_main.main(cli_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/_internal/main.py", line 1872, in main
+    return config.func(config, plugins)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/_internal/main.py", line 1578, in certonly
+    lineage = _get_and_save_cert(le_client, config, domains, certname, lineage)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/_internal/main.py", line 143, in _get_and_save_cert
+    lineage = le_client.obtain_and_enroll_certificate(domains, certname)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/_internal/client.py", line 523, in obtain_and_enroll_certificate
+    cert, chain, key, _ = self.obtain_certificate(domains)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/_internal/client.py", line 424, in obtain_certificate
+    orderr = self._get_order_and_authorizations(csr.data, self.config.allow_subset_of_names)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/_internal/client.py", line 484, in _get_order_and_authorizations
+    orderr = self.acme.new_order(csr_pem, profile=profile)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/acme/acme/client.py", line 143, in new_order
+    response = self._post(self.directory['newOrder'], order)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/acme/acme/client.py", line 369, in _post
+    return self.net.post(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/acme/acme/client.py", line 741, in post
+    return self._post_once(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/acme/acme/client.py", line 754, in _post_once
+    response = self._check_response(response, content_type=content_type)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/acme/acme/client.py", line 605, in _check_response
+    raise messages.Error.from_json(jobj)
+acme.messages.Error: urn:ietf:params:acme:error:rateLimited :: There were too many requests of a given type :: too many certificates (5) already issued for this exact set of domains in the last 168h0m0s, retry after 2025-05-26 00:07:38 UTC: see https://letsencrypt.org/docs/rate-limits/#new-certificates-per-exact-set-of-hostnames
+2025-05-24 14:56:28,347:ERROR:certbot._internal.log:An unexpected error occurred:
+2025-05-24 14:56:28,347:ERROR:certbot._internal.log:too many certificates (5) already issued for this exact set of domains in the last 168h0m0s, retry after 2025-05-26 00:07:38 UTC: see https://letsencrypt.org/docs/rate-limits/#new-certificates-per-exact-set-of-hostnames

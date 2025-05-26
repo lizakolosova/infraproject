@@ -1,36 +1,36 @@
-version: '3.8'
-secrets:
-  db_user:
-    file: ./secrets/db_user.txt
-  db_password:
-    file: ./secrets/db_password.txt
 services:
   lkapp:
     build:
       context: ./backend
       dockerfile: Dockerfile
     container_name: lkapp
-    environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://lkdb:5432/postgres
+    expose:
+      - "8080"
     networks:
       - lknet
     depends_on:
       - lkdb
     secrets:
-      - db_user
-      - db_password
+      - source: lk_db_user
+        target: db_user
+      - source: lk_db_password
+        target: db_password
+
 
   lkdb:
     image: postgres:16
     container_name: lkdb
     environment:
       POSTGRES_DB: postgres
-      POSTGRES_USER_FILE: /run/secrets/db_user
-      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+      POSTGRES_USER_FILE: /run/secrets/lk_db_user
+      POSTGRES_PASSWORD_FILE: /run/secrets/lk_db_password
     volumes:
       - lkdb_data:/var/lib/postgresql/data
     networks:
       - lknet
+    secrets:
+      - lk_db_user
+      - lk_db_password
 
   lkfrontend:
     image: nginx:alpine
@@ -40,36 +40,52 @@ services:
     networks:
       - lknet
 
-  lkproxy:
-    image: bh42/nginx-reverseproxy-letsencrypt:latest
-    container_name: lkproxy
-    environment:
-      - EMAIL=liza.kolosova@student.kdg.be
-      - SERVICE_HOST_1=liza-kolosova.duckdns.org
-      - KEYLENGTH=ec-384
-      - DHPARAM=4096
+  nginx:
+    image: nginx:alpine
+    container_name: nginx
+    depends_on:
+      - lkapp
+      - lkfrontend
+    volumes:
+      - ./letsencrypt:/etc/letsencrypt:ro
+      - ./certbot-www:/var/www/certbot
+      - ./nginx.conf.template:/etc/nginx/templates/nginx.conf.template:ro
     ports:
       - "80:80"
       - "443:443"
-    volumes:
-      - ./nginx/conf:/conf
-      - ./nginx/certs:/certs
+    environment:
+      - DUCKDNS_SUBDOMAIN=${DUCKDNS_SUBDOMAIN}
     networks:
       - lknet
-    depends_on:
-      - lkfrontend
-      - lkapp
 
-  duckdns:
+  lkduckdns:
     image: linuxserver/duckdns
-    container_name: duckdns
+    container_name: lkduckdns
     environment:
-      - SUBDOMAINS=liza-kolosova
-      - TOKEN=73e3dcca-852d-4845-a929-bda2bd0c3338
+      - SUBDOMAINS=${DUCKDNS_SUBDOMAIN}
+      - TOKEN=${DUCKDNS_TOKEN}
       - LOG_FILE=false
+      - TZ=Europe/Brussels
     restart: unless-stopped
     networks:
       - lknet
+
+  lkcertduck:
+    image: certbot/certbot
+    container_name: lkcertduck
+    volumes:
+      - ./letsencrypt:/etc/letsencrypt
+      - ./certbot-www:/var/www/certbot
+    entrypoint: ""
+    command: sh -c "trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot --quiet; sleep 12h & wait $${!}; done"
+    networks:
+      - lknet
+
+secrets:
+  lk_db_user:
+    file: ./secrets/db_user.txt
+  lk_db_password:
+    file: ./secrets/db_password.txt
 
 volumes:
   lkdb_data:
@@ -77,3 +93,4 @@ volumes:
 networks:
   lknet:
     driver: bridge
+

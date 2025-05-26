@@ -109,7 +109,7 @@
             image: document.getElementById('image').value,
             personalityTraits: document.getElementById('personalityTraits').value
         };
-        fetch('http://localhost/api/cats', {
+        fetch('/api/cats', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
