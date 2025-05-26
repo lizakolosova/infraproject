@@ -1,0 +1,45 @@
+2025-05-24 15:44:30,666:DEBUG:certbot._internal.main:certbot version: 4.0.0
+2025-05-24 15:44:30,667:DEBUG:certbot._internal.main:Location of certbot entry point: /usr/local/bin/certbot
+2025-05-24 15:44:30,667:DEBUG:certbot._internal.main:Arguments: ['--non-interactive', '--agree-tos']
+2025-05-24 15:44:30,667:DEBUG:certbot._internal.main:Discovered plugins: PluginsRegistry(PluginEntryPoint#dns-duckdns,PluginEntryPoint#manual,PluginEntryPoint#null,PluginEntryPoint#standalone,PluginEntryPoint#webroot)
+2025-05-24 15:44:30,680:DEBUG:certbot._internal.log:Root logging level set at 30
+2025-05-24 15:44:30,681:DEBUG:certbot._internal.display.obj:Notifying user: Processing /etc/letsencrypt/renewal/liza-kolosova.duckdns.org.conf
+2025-05-24 15:44:30,683:ERROR:certbot._internal.renewal:Renewal configuration file /etc/letsencrypt/renewal/liza-kolosova.duckdns.org.conf is broken.
+2025-05-24 15:44:30,683:ERROR:certbot._internal.renewal:The error was: expected /etc/letsencrypt/live/liza-kolosova.duckdns.org/cert.pem to be a symlink
+Skipping.
+2025-05-24 15:44:30,685:DEBUG:certbot._internal.renewal:Traceback was:
+Traceback (most recent call last):
+  File "/opt/certbot/src/certbot/certbot/_internal/renewal.py", line 76, in reconstitute
+    renewal_candidate = storage.RenewableCert(full_path, config)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/_internal/storage.py", line 507, in __init__
+    self._check_symlinks()
+  File "/opt/certbot/src/certbot/certbot/_internal/storage.py", line 586, in _check_symlinks
+    raise errors.CertStorageError(
+certbot.errors.CertStorageError: expected /etc/letsencrypt/live/liza-kolosova.duckdns.org/cert.pem to be a symlink
+
+2025-05-24 15:44:30,685:DEBUG:certbot._internal.display.obj:Notifying user: 
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+2025-05-24 15:44:30,685:DEBUG:certbot._internal.display.obj:Notifying user: No renewals were attempted.
+2025-05-24 15:44:30,687:DEBUG:certbot._internal.display.obj:Notifying user: 
+Additionally, the following renewal configurations were invalid: 
+2025-05-24 15:44:30,687:DEBUG:certbot._internal.display.obj:Notifying user:   /etc/letsencrypt/renewal/liza-kolosova.duckdns.org.conf (parsefail)
+2025-05-24 15:44:30,688:DEBUG:certbot._internal.display.obj:Notifying user: - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+2025-05-24 15:44:30,688:DEBUG:certbot._internal.log:Exiting abnormally:
+Traceback (most recent call last):
+  File "/usr/local/bin/certbot", line 33, in <module>
+    sys.exit(load_entry_point('certbot', 'console_scripts', 'certbot')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/main.py", line 19, in main
+    return internal_main.main(cli_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/_internal/main.py", line 1872, in main
+    return config.func(config, plugins)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/_internal/main.py", line 1620, in renew
+    renewed_domains, failed_domains = renewal.handle_renewal_request(config)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/_internal/renewal.py", line 568, in handle_renewal_request
+    raise errors.Error(
+certbot.errors.Error: 0 renew failure(s), 1 parse failure(s)
+2025-05-24 15:44:30,690:ERROR:certbot._internal.log:0 renew failure(s), 1 parse failure(s)

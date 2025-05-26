@@ -1,0 +1,275 @@
+2025-05-24 14:49:12,031:DEBUG:certbot._internal.main:certbot version: 4.0.0
+2025-05-24 14:49:12,033:DEBUG:certbot._internal.main:Location of certbot entry point: /usr/local/bin/certbot
+2025-05-24 14:49:12,033:DEBUG:certbot._internal.main:Arguments: ['--non-interactive', '--agree-tos', '--email', 'liza.kolosova@student.kdg.be', '--preferred-challenges', 'dns', '--authenticator', 'dns-duckdns', '--dns-duckdns-token', 'your_duckdns_token', '--dns-duckdns-propagation-seconds', '60', '-d', 'liza-kolosova.duckdns.org']
+2025-05-24 14:49:12,033:DEBUG:certbot._internal.main:Discovered plugins: PluginsRegistry(PluginEntryPoint#dns-duckdns,PluginEntryPoint#manual,PluginEntryPoint#null,PluginEntryPoint#standalone,PluginEntryPoint#webroot)
+2025-05-24 14:49:12,046:DEBUG:certbot._internal.log:Root logging level set at 30
+2025-05-24 14:49:12,047:DEBUG:certbot._internal.plugins.selection:Requested authenticator dns-duckdns and installer None
+2025-05-24 14:49:12,047:DEBUG:certbot._internal.plugins.selection:Single candidate plugin: * dns-duckdns
+Description: Obtain certificates using a DNS TXT record for DuckDNS domains
+Interfaces: Authenticator, Plugin
+Entry point: EntryPoint(name='dns-duckdns', value='certbot_dns_duckdns.cert.client:Authenticator', group='certbot.plugins')
+Initialized: <certbot_dns_duckdns.cert.client.Authenticator object at 0x7fd230bb28a0>
+Prep: True
+2025-05-24 14:49:12,048:DEBUG:certbot._internal.plugins.selection:Selected authenticator <certbot_dns_duckdns.cert.client.Authenticator object at 0x7fd230bb28a0> and installer None
+2025-05-24 14:49:12,048:INFO:certbot._internal.plugins.selection:Plugins selected: Authenticator dns-duckdns, Installer None
+2025-05-24 14:49:12,091:DEBUG:acme.client:Sending GET request to https://acme-v02.api.letsencrypt.org/directory.
+2025-05-24 14:49:12,517:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sat, 24 May 2025 14:49:12 GMT
+Content-Type: application/json
+Content-Length: 1012
+Connection: keep-alive
+Cache-Control: public, max-age=0, no-cache
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "cD-PeedvjQk": "https://community.letsencrypt.org/t/adding-random-entries-to-the-directory/33417",
+  "keyChange": "https://acme-v02.api.letsencrypt.org/acme/key-change",
+  "meta": {
+    "caaIdentities": [
+      "letsencrypt.org"
+    ],
+    "profiles": {
+      "classic": "https://letsencrypt.org/docs/profiles#classic",
+      "shortlived": "https://letsencrypt.org/docs/profiles#shortlived (not yet generally available)",
+      "tlsserver": "https://letsencrypt.org/docs/profiles#tlsserver"
+    },
+    "termsOfService": "https://letsencrypt.org/documents/LE-SA-v1.5-February-24-2025.pdf",
+    "website": "https://letsencrypt.org"
+  },
+  "newAccount": "https://acme-v02.api.letsencrypt.org/acme/new-acct",
+  "newNonce": "https://acme-v02.api.letsencrypt.org/acme/new-nonce",
+  "newOrder": "https://acme-v02.api.letsencrypt.org/acme/new-order",
+  "renewalInfo": "https://acme-v02.api.letsencrypt.org/draft-ietf-acme-ari-03/renewalInfo",
+  "revokeCert": "https://acme-v02.api.letsencrypt.org/acme/revoke-cert"
+}
+2025-05-24 14:49:12,518:DEBUG:acme.client:Requesting fresh nonce
+2025-05-24 14:49:12,518:DEBUG:acme.client:Sending HEAD request to https://acme-v02.api.letsencrypt.org/acme/new-nonce.
+2025-05-24 14:49:12,658:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sat, 24 May 2025 14:49:12 GMT
+Connection: keep-alive
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Replay-Nonce: 65JHA_AanBVDvVNXPZFivb8Xt8gAOR6OHAcx5HyPC3L5eojvdm0
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+
+2025-05-24 14:49:12,658:DEBUG:acme.client:Storing nonce: 65JHA_AanBVDvVNXPZFivb8Xt8gAOR6OHAcx5HyPC3L5eojvdm0
+2025-05-24 14:49:12,658:DEBUG:acme.client:JWS payload:
+b'{\n  "contact": [\n    "mailto:liza.kolosova@student.kdg.be"\n  ],\n  "termsOfServiceAgreed": true\n}'
+2025-05-24 14:49:12,661:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/new-acct:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAiandrIjogeyJuIjogInRLNms4R3F5Y2hGNWVsZS12SHZsZVJtUm9nb2ZEX1FlS08tU2hkZlcxaTJ4cW1ydFFYX0tubGY1Q2wtTHdEY25kVzY0cERUNFF6N3dKRGlrVm9qYmJ4SVN0d3NaNWFTUmhZejd1aURGYmxldm9NRTdqQXVsa2VKcXYza0E4QzF4OVgxejdmZS1ZcVZCZjk2YVNuOW96Rms1U2pMcHZhQ1cwSkt4RnQ0T2xQY2c2emRGVG9ZMnIyRXJzUy1lNU5raDFTU3RVMVE1RUJ3QkVEdFc1WS12Y2NlWTZER3ZRVzJ6SHRTRmZGSV9LZGdfTVBoRGk0TVJvamZMUkxkMHhidzdZLWxMTVdkSHRDa1JsbzFoSW1uSUdJRWk3YThWMm53M3g2enFCNk4tQkVpSnNNcnZEZmtPQkY1NzItdWM5blI5aHdwdDM3NE5pV3oyTm1ZUkEwaWJfUSIsICJlIjogIkFRQUIiLCAia3R5IjogIlJTQSJ9LCAibm9uY2UiOiAiNjVKSEFfQWFuQlZEdlZOWFBaRml2YjhYdDhnQU9SNk9IQWN4NUh5UEMzTDVlb2p2ZG0wIiwgInVybCI6ICJodHRwczovL2FjbWUtdjAyLmFwaS5sZXRzZW5jcnlwdC5vcmcvYWNtZS9uZXctYWNjdCJ9",
+  "signature": "hhOcMUBUKeg1sK2WpDW0nBjaj0DkRJxdmTXod59FNFp1m5eUrJuPbQRhiDuZWnEOuR-U6WvaWnGCS7lDR1iWpEwHvbA-qny8HWmSU_mOUii9OAe8I8QDO593nNYzVBBV6ZYNfs73nT-lsD6wi4U05j9XdI8T-HgBninwdYW2ij1Cdn2PJIsltcB7Ml3zFqDHC8eQjCyx657-PIiEUQw1e3Id3wEXLjHrl7F16EuXVFeJ199jfgkzmJWCy6-bomViLHlbfJi3SS70ozWw36QyXw0eQ3OvZg7i9zdcr488wxY8_CVvHGZrHuiSEm4CCy10LkKQxtqKjVA6VeDsiv2rBg",
+  "payload": "ewogICJjb250YWN0IjogWwogICAgIm1haWx0bzpsaXphLmtvbG9zb3ZhQHN0dWRlbnQua2RnLmJlIgogIF0sCiAgInRlcm1zT2ZTZXJ2aWNlQWdyZWVkIjogdHJ1ZQp9"
+}
+2025-05-24 14:49:12,824:DEBUG:acme.client:Received response:
+HTTP 201
+Server: nginx
+Date: Sat, 24 May 2025 14:49:12 GMT
+Content-Type: application/json
+Content-Length: 539
+Connection: keep-alive
+Boulder-Requester: 2419111837
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index", <https://letsencrypt.org/documents/LE-SA-v1.5-February-24-2025.pdf>;rel="terms-of-service"
+Location: https://acme-v02.api.letsencrypt.org/acme/acct/2419111837
+Replay-Nonce: mXOHnh4SXoEJ_qQzLbByaae8r-W9D8Wvktj_mFslyVbJoMxSfFk
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "key": {
+    "kty": "RSA",
+    "n": "tK6k8GqychF5ele-vHvleRmRogofD_QeKO-ShdfW1i2xqmrtQX_Knlf5Cl-LwDcndW64pDT4Qz7wJDikVojbbxIStwsZ5aSRhYz7uiDFblevoME7jAulkeJqv3kA8C1x9X1z7fe-YqVBf96aSn9ozFk5SjLpvaCW0JKxFt4OlPcg6zdFToY2r2ErsS-e5Nkh1SStU1Q5EBwBEDtW5Y-vcceY6DGvQW2zHtSFfFI_Kdg_MPhDi4MRojfLRLd0xbw7Y-lLMWdHtCkRlo1hImnIGIEi7a8V2nw3x6zqB6N-BEiJsMrvDfkOBF572-uc9nR9hwpt374NiWz2NmYRA0ib_Q",
+    "e": "AQAB"
+  },
+  "contact": [
+    "mailto:liza.kolosova@student.kdg.be"
+  ],
+  "createdAt": "2025-05-24T14:49:12.760901543Z",
+  "status": "valid"
+}
+2025-05-24 14:49:12,824:DEBUG:acme.client:Storing nonce: mXOHnh4SXoEJ_qQzLbByaae8r-W9D8Wvktj_mFslyVbJoMxSfFk
+2025-05-24 14:49:12,826:DEBUG:certbot._internal.display.obj:Notifying user: Account registered.
+2025-05-24 14:49:12,826:DEBUG:certbot._internal.main:Picked account: <Account(RegistrationResource(body=Registration(key=JWKRSA(key=<ComparableRSAKey(<cryptography.hazmat.bindings._rust.openssl.rsa.RSAPublicKey object at 0x7fd2309602d0>)>), contact=('mailto:liza.kolosova@student.kdg.be',), agreement=None, status='valid', terms_of_service_agreed=None, only_return_existing=None, external_account_binding=None), uri='https://acme-v02.api.letsencrypt.org/acme/acct/2419111837', new_authzr_uri=None, terms_of_service='https://letsencrypt.org/documents/LE-SA-v1.5-February-24-2025.pdf'), 6584feee3fe97e8a3728b6b7ec4dee22, Meta(creation_dt=datetime.datetime(2025, 5, 24, 14, 49, 12, tzinfo=<UTC>), creation_host='1c704d69dce9', register_to_eff=None))>
+2025-05-24 14:49:12,827:DEBUG:certbot._internal.display.obj:Notifying user: Requesting a certificate for liza-kolosova.duckdns.org
+2025-05-24 14:49:12,829:DEBUG:acme.client:JWS payload:
+b'{\n  "identifiers": [\n    {\n      "type": "dns",\n      "value": "liza-kolosova.duckdns.org"\n    }\n  ]\n}'
+2025-05-24 14:49:12,831:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/new-order:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMjQxOTExMTgzNyIsICJub25jZSI6ICJtWE9Ibmg0U1hvRUpfcVF6TGJCeWFhZThyLVc5RDhXdmt0al9tRnNseVZiSm9NeFNmRmsiLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL25ldy1vcmRlciJ9",
+  "signature": "RBT61UxzszyFMn6A0FyBPeqdQi6BNAtSckmMRI26T0r_q9p8NXFHXIq3-R1HnVW4buXRt8HNf6XdZcJPZ7mhlvqCz0_V3GKaAv_tfa4afe4FDa3EJu4c9n4pmO_304tQkER_K3u6Ad3MNMhD46f-ZbtraU8lL36sEuBjW1p1lgQzb3A75lLv7eeWJIEBVwA7UoT9p8DwmFKt3I_3Tyxm-oOCCK_TsXs8YqArTPPFFU2C9fZC4F6Ecqh1Pfd0Xd_qLWzuR-2173D3w_peK2W8SnAzavJlIIOMxXYYnEir_CuWsROmBaF_8OO1sUGdsrWez8iYvV46H2rRoPGVIrkVVw",
+  "payload": "ewogICJpZGVudGlmaWVycyI6IFsKICAgIHsKICAgICAgInR5cGUiOiAiZG5zIiwKICAgICAgInZhbHVlIjogImxpemEta29sb3NvdmEuZHVja2Rucy5vcmciCiAgICB9CiAgXQp9"
+}
+2025-05-24 14:49:13,003:DEBUG:acme.client:Received response:
+HTTP 201
+Server: nginx
+Date: Sat, 24 May 2025 14:49:12 GMT
+Content-Type: application/json
+Content-Length: 359
+Connection: keep-alive
+Boulder-Requester: 2419111837
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Location: https://acme-v02.api.letsencrypt.org/acme/order/2419111837/387328051177
+Replay-Nonce: 65JHA_AaW3c9-TeIwPqnOvOnyetbafrxrQ75Ts2ofBq5KiSTAtQ
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "status": "pending",
+  "expires": "2025-05-31T14:49:12Z",
+  "identifiers": [
+    {
+      "type": "dns",
+      "value": "liza-kolosova.duckdns.org"
+    }
+  ],
+  "authorizations": [
+    "https://acme-v02.api.letsencrypt.org/acme/authz/2419111837/525187152487"
+  ],
+  "finalize": "https://acme-v02.api.letsencrypt.org/acme/finalize/2419111837/387328051177"
+}
+2025-05-24 14:49:13,004:DEBUG:acme.client:Storing nonce: 65JHA_AaW3c9-TeIwPqnOvOnyetbafrxrQ75Ts2ofBq5KiSTAtQ
+2025-05-24 14:49:13,005:DEBUG:acme.client:JWS payload:
+b''
+2025-05-24 14:49:13,006:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/authz/2419111837/525187152487:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMjQxOTExMTgzNyIsICJub25jZSI6ICI2NUpIQV9BYVczYzktVGVJd1Bxbk92T255ZXRiYWZyeHJRNzVUczJvZkJxNUtpU1RBdFEiLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2F1dGh6LzI0MTkxMTE4MzcvNTI1MTg3MTUyNDg3In0",
+  "signature": "cNTzgLBqVMfvAfz9qrq_Fn3Cn9nCKZPFloIcWYb1sh_Tk08VeiIbnaxW6LXuYZGchJtNIKdKqCBpCbWzlbJf_s2hHM3LnWauQncK6okwWZegNp6YyHZgl0y36Y-4R-Lyo1Mt4XFmeNi8QpZ6CeYnTB1qJ7Y_ct6O9W4B0ginGiL5Oqaf7-OH3z1oDFYQvkwkZZQrL3DwtrJT7g85TzMKvIsK_SV8I3sPr4CTNjqxVZhi2b_6IHSx87FhutpWHdNgOOqCMDgwTMCwCIkoVXjrAHlSTPBShSqFyP8C0J7TLDEMMSD5IPfGn_Nz6owsuY_TI67ChZbiIq-pN2Ltt3nedA",
+  "payload": ""
+}
+2025-05-24 14:49:13,150:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Sat, 24 May 2025 14:49:13 GMT
+Content-Type: application/json
+Content-Length: 833
+Connection: keep-alive
+Boulder-Requester: 2419111837
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Replay-Nonce: mXOHnh4SACu_jhtg-GRUQtXJt-YvZZxANEkiYmgZPQx1OgjPEpc
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "identifier": {
+    "type": "dns",
+    "value": "liza-kolosova.duckdns.org"
+  },
+  "status": "pending",
+  "expires": "2025-05-31T14:49:12Z",
+  "challenges": [
+    {
+      "type": "tls-alpn-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/2419111837/525187152487/t4Pv9g",
+      "status": "pending",
+      "token": "HkvQqzBdXH_fRMIeKtq9dHZsE1RKZcJ3_dMDiGbhoF0"
+    },
+    {
+      "type": "dns-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/2419111837/525187152487/erL4CA",
+      "status": "pending",
+      "token": "HkvQqzBdXH_fRMIeKtq9dHZsE1RKZcJ3_dMDiGbhoF0"
+    },
+    {
+      "type": "http-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/2419111837/525187152487/QLG7WA",
+      "status": "pending",
+      "token": "HkvQqzBdXH_fRMIeKtq9dHZsE1RKZcJ3_dMDiGbhoF0"
+    }
+  ]
+}
+2025-05-24 14:49:13,151:DEBUG:acme.client:Storing nonce: mXOHnh4SACu_jhtg-GRUQtXJt-YvZZxANEkiYmgZPQx1OgjPEpc
+2025-05-24 14:49:13,151:INFO:certbot._internal.auth_handler:Performing the following challenges:
+2025-05-24 14:49:13,152:INFO:certbot._internal.auth_handler:dns-01 challenge for liza-kolosova.duckdns.org
+2025-05-24 14:49:13,760:DEBUG:charset_normalizer:Encoding detection: ascii is most likely the one.
+2025-05-24 14:49:13,760:DEBUG:charset_normalizer:Encoding detection: ascii is most likely the one.
+2025-05-24 14:49:13,762:DEBUG:certbot._internal.error_handler:Encountered exception:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/certbot_dns_duckdns/cert/client.py", line 132, in _perform
+    self._get_duckdns_client().set_txt_record(duckdns_domain, validation)
+  File "/usr/local/lib/python3.12/site-packages/certbot_dns_duckdns/duckdns/client.py", line 141, in set_txt_record
+    raise TXTUpdateError(txt, domain, r.status_code, r.text)
+certbot_dns_duckdns.duckdns.client.TXTUpdateError: The TXT update "KO" for domain "Iu7vZr-uokUk9d58FcGn3DIwitXYGHaODx1llpJML_4" could not be set.
+Request status code: liza-kolosova.duckdns.org
+Request response text: 200
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/certbot/src/certbot/certbot/_internal/auth_handler.py", line 88, in handle_authorizations
+    resps = self.auth.perform(achalls)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/plugins/dns_common.py", line 80, in perform
+    self._perform(domain, validation_domain_name, validation)
+  File "/usr/local/lib/python3.12/site-packages/certbot_dns_duckdns/cert/client.py", line 134, in _perform
+    raise errors.PluginError(e)
+certbot.errors.PluginError: The TXT update "KO" for domain "Iu7vZr-uokUk9d58FcGn3DIwitXYGHaODx1llpJML_4" could not be set.
+Request status code: liza-kolosova.duckdns.org
+Request response text: 200
+
+2025-05-24 14:49:13,762:DEBUG:certbot._internal.error_handler:Calling registered functions
+2025-05-24 14:49:13,762:INFO:certbot._internal.auth_handler:Cleaning up challenges
+2025-05-24 14:49:14,265:DEBUG:charset_normalizer:Encoding detection: ascii is most likely the one.
+2025-05-24 14:49:14,265:DEBUG:charset_normalizer:Encoding detection: ascii is most likely the one.
+2025-05-24 14:49:14,266:ERROR:certbot._internal.error_handler:Encountered exception during recovery: certbot.errors.PluginError: The TXT update "KO" for domain "ryBzmIjhTPVRu45gamCPe9jZZk6A9ZCwbn6-ikZ1QCY" could not be set.
+Request status code: liza-kolosova.duckdns.org
+Request response text: 200
+2025-05-24 14:49:14,268:DEBUG:certbot._internal.log:Exiting abnormally:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/certbot_dns_duckdns/cert/client.py", line 132, in _perform
+    self._get_duckdns_client().set_txt_record(duckdns_domain, validation)
+  File "/usr/local/lib/python3.12/site-packages/certbot_dns_duckdns/duckdns/client.py", line 141, in set_txt_record
+    raise TXTUpdateError(txt, domain, r.status_code, r.text)
+certbot_dns_duckdns.duckdns.client.TXTUpdateError: The TXT update "KO" for domain "Iu7vZr-uokUk9d58FcGn3DIwitXYGHaODx1llpJML_4" could not be set.
+Request status code: liza-kolosova.duckdns.org
+Request response text: 200
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/bin/certbot", line 33, in <module>
+    sys.exit(load_entry_point('certbot', 'console_scripts', 'certbot')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/main.py", line 19, in main
+    return internal_main.main(cli_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/_internal/main.py", line 1872, in main
+    return config.func(config, plugins)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/_internal/main.py", line 1578, in certonly
+    lineage = _get_and_save_cert(le_client, config, domains, certname, lineage)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/_internal/main.py", line 143, in _get_and_save_cert
+    lineage = le_client.obtain_and_enroll_certificate(domains, certname)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/_internal/client.py", line 523, in obtain_and_enroll_certificate
+    cert, chain, key, _ = self.obtain_certificate(domains)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/_internal/client.py", line 424, in obtain_certificate
+    orderr = self._get_order_and_authorizations(csr.data, self.config.allow_subset_of_names)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/_internal/client.py", line 502, in _get_order_and_authorizations
+    authzr = self.auth_handler.handle_authorizations(orderr, self.config, best_effort)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/_internal/auth_handler.py", line 88, in handle_authorizations
+    resps = self.auth.perform(achalls)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/certbot/src/certbot/certbot/plugins/dns_common.py", line 80, in perform
+    self._perform(domain, validation_domain_name, validation)
+  File "/usr/local/lib/python3.12/site-packages/certbot_dns_duckdns/cert/client.py", line 134, in _perform
+    raise errors.PluginError(e)
+certbot.errors.PluginError: The TXT update "KO" for domain "Iu7vZr-uokUk9d58FcGn3DIwitXYGHaODx1llpJML_4" could not be set.
+Request status code: liza-kolosova.duckdns.org
+Request response text: 200
+2025-05-24 14:49:14,271:ERROR:certbot._internal.log:The TXT update "KO" for domain "Iu7vZr-uokUk9d58FcGn3DIwitXYGHaODx1llpJML_4" could not be set.
+Request status code: liza-kolosova.duckdns.org
+Request response text: 200

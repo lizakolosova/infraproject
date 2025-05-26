@@ -1,1 +1,8 @@
+/secrets/
+
+target/
+
+node_modules/
+letsencrypt/
+
 /.idea/compiler.xml
