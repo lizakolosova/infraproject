@@ -11,6 +11,9 @@
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
+      <module name="backend" target="17" />
+      <module name="backend.main" target="17" />
+      <module name="backend.test" target="17" />
       <module name="catsProject.main" target="17" />
       <module name="catsProject.test" target="17" />
     </bytecodeTargetLevel>
