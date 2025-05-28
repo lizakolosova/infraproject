@@ -44,4 +44,3 @@ if docker ps | grep -q lk_nginx; then
   echo "Restarting nginx container..."
   docker compose restart lk_nginx
 fi
-

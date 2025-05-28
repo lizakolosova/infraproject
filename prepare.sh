@@ -54,4 +54,3 @@ echo "You must log out and log back in (or reboot) for Docker group changes to f
 echo "If you continue without logging out, please use 'sudo' for Docker commands outside this script."
 echo "======================================================================"
 echo
-
