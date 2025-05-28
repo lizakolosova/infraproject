@@ -40,9 +40,9 @@ services:
     networks:
       - lknet
 
-  nginx:
+  lk_nginx:
     image: nginx:alpine
-    container_name: nginx
+    container_name: lk_nginx
     depends_on:
       - lkapp
       - lkfrontend
@@ -58,6 +58,7 @@ services:
       - DUCKDNS_SUBDOMAIN=${DUCKDNS_SUBDOMAIN}
     networks:
       - lknet
+
 
   lkduckdns:
     image: linuxserver/duckdns
@@ -94,4 +95,3 @@ volumes:
 networks:
   lknet:
     driver: bridge
-

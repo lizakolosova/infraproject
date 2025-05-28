@@ -21,7 +21,7 @@ docker run --rm \
   certonly \
   --non-interactive \
   --agree-tos \
-  --email liza.kolosova@student.kdg.be \
+  --email "$LETSENCRYPT_EMAIL" \
   --preferred-challenges dns \
   --authenticator dns-duckdns \
   --dns-duckdns-credentials /conf/duckdns.ini \

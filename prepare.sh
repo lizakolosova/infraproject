@@ -23,10 +23,12 @@ echo "$DB_PASSWORD" | sudo tee "$SECRETS_DIR/db_password.txt" > /dev/null
 
 read -p "Enter your DuckDNS token: " DUCKDNS_TOKEN
 read -p "Enter your DuckDNS subdomain (e.g. good-bad.duckdns.org): " DUCKDNS_SUBDOMAIN
+read -p "Enter your email address (for Let's Encrypt notifications): " LETSENCRYPT_EMAIL
 
 cat > "$SCRIPT_DIR/.env" <<EOF
 DUCKDNS_TOKEN=$DUCKDNS_TOKEN
 DUCKDNS_SUBDOMAIN=$DUCKDNS_SUBDOMAIN
+LETSENCRYPT_EMAIL=$LETSENCRYPT_EMAIL
 EOF
 
 echo "Preparation complete!"
