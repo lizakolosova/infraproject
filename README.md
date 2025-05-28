@@ -22,6 +22,7 @@
 ```bash 
 sudo dnf install git 
 git clone https://gitlab.com/kdg-ti/infrastructure-3/2024-25/acs201/liza-kolosova.git #(or copy the zip) 
+cd liza-kolosova
 sudo ./prepare.sh
 ```
 # Scripts:
