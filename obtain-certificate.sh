@@ -40,8 +40,8 @@ if [ ! -f "$(pwd)/letsencrypt/ssl-dhparams.pem" ]; then
   curl -s -o "$(pwd)/letsencrypt/ssl-dhparams.pem" https://raw.githubusercontent.com/certbot/certbot/master/certbot/certbot/ssl-dhparams.pem
 fi
 
-if docker ps | grep -q nginx; then
+if docker ps | grep -q lk_nginx; then
   echo "Restarting nginx container..."
-  docker compose restart nginx
+  docker compose restart lk_nginx
 fi
 

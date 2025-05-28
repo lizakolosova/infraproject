@@ -38,12 +38,20 @@ if [ -f "$SCRIPT_DIR/obtain-certificate.sh" ]; then
     bash "$SCRIPT_DIR/obtain-certificate.sh"
 fi
 
-echo "Building Docker images..."
-sudo docker compose build
+sudo usermod -aG docker "$USER"
 
-echo "Starting Docker containers..."
-sudo docker compose up -d
+echo "Switching to a new shell with docker group permissions for this script run..."
 
-echo "All done! Your application should now be running."
+newgrp docker <<EONG
+docker compose build
+docker compose up -d
+EONG
 
+echo
+echo "======================================================================"
+echo "IMPORTANT: You have been added to the 'docker' group."
+echo "You must log out and log back in (or reboot) for Docker group changes to fully take effect in new terminals."
+echo "If you continue without logging out, please use 'sudo' for Docker commands outside this script."
+echo "======================================================================"
+echo
 
